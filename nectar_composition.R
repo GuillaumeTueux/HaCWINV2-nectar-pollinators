@@ -29,7 +29,7 @@ library(dplyr)
 library(tidyr)
 library(ggplot2)
 
-theme_natcomm <- theme_bw(base_size = 35) +
+theme_current <- theme_bw(base_size = 35) +
   theme(
     axis.title   = element_text(size = 36),
     axis.text.x  = element_text(size = 34),
@@ -129,7 +129,7 @@ ggplot(summary_lines, aes(x = Genotype, y = mean_pct, fill = Sugar)) +
   scale_fill_grey(start = 0.2, end = 0.8) +
   labs(x = "Genotype", y = "Relative sugar proportion (%)", fill = "Sugar") +
   scale_y_continuous(limits = c(0, 100), expand = expansion(mult = c(0, 0.24))) +
-  theme_natcomm
+  theme_current
 
 
 # --- NILs: plant-level proportions ---
@@ -181,5 +181,5 @@ ggplot(summary_nil, aes(x = Allele_HaCWINV2, y = mean_pct, fill = Sugar)) +
   scale_fill_grey(start = 0.2, end = 0.8) +
   labs(x = "Allele", y = "Relative sugar proportion (%)", fill = "Sugar") +
   scale_y_continuous(limits = c(0, 100), expand = expansion(mult = c(0, 0.24))) +
-  theme_natcomm +
+  theme_current +
   theme(axis.text.x = element_text(size = 34, face = "italic"))
