@@ -24,7 +24,7 @@ library(readxl)
 library(dplyr)
 library(ggplot2)
 
-theme_natcomm <- theme_bw(base_size = 35) +
+theme_current <- theme_bw(base_size = 35) +
   theme(
     axis.title   = element_text(size = 36),
     axis.text.x  = element_text(size = 34),
@@ -105,4 +105,4 @@ ggplot(clone_hydrolysis, aes(x = Modality, y = perc_hydro_clone, fill = Modality
   ) +
   labs(x = NULL, y = "Sucrose hydrolysis (%)") +
   coord_cartesian(ylim = c(0, 114)) +
-  theme_natcomm
+  theme_current
