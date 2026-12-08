@@ -1,5 +1,5 @@
 # =============================================================================
-# 01_sucrose_hydrolysis_pichia.R
+# sucrose_hydrolysis_pichia.R
 #
 # Sucrose hydrolysis by Komagataella phaffii clones secreting HaCWINV2-XRQ or
 # HaCWINV2-XRQ R193C. Residual sucrose after 72 h is converted to % hydrolysis
