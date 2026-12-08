@@ -18,7 +18,6 @@
 #     Modality      Tem (control), HaCWINV2-XRQ or HaCWINV2-XRQ_R193C
 #     Sucrose_g/L   residual sucrose in the supernatant (g/L)
 #
-# Scripts to run before: none
 # =============================================================================
 
 library(readxl)
