@@ -1,18 +1,20 @@
 # =============================================================================
 # nectar_production_floral_traits.R
 #
-# Nectar volume, sugar mass and floret size in the two near-isogenic line
-# (NIL) pairs. Measurements are averaged per plant. Within each pair, nectar
-# volume and sugar mass are analysed with linear models (allele + trial) and
+# Nectar volume, sugar mass, floret size and pollen mass in the two
+# near-isogenic line (NIL) pairs. Within each pair, nectar volume and sugar
+# mass (plant means) are analysed with linear models (allele + trial) and
 # HaCWINV2+ vs HaCWINV2- contrasts of estimated marginal means, averaged over
 # trials (residual Q-Q plots, Shapiro-Wilk and Levene tests); floret length
-# and width are compared between alleles with two-sided Welch t-tests.
+# and width (plant means) and pollen mass per head are compared between
+# alleles with two-sided Welch t-tests.
 #
 # Produces:
-#   Figure 3B, Figure S2C
+#   Figure 3B, Figure S2C, Figure S2D
 #   Estimated marginal means, contrast P values and % differences (pair 2) of
 #   nectar volume and sugar mass; Welch t-test P values and mean lengths of
-#   florets; numbers of plants per pair and allele and of florets per plant
+#   florets; numbers of plants per pair and allele and of florets per plant;
+#   mean pollen mass per head and Welch t-test P values
 #
 # Input:
 #   data/nectar/Data_Nectar_HaCWINV2.xlsx
@@ -25,6 +27,10 @@
 #     semicolon-separated, decimal comma; one row per floret
 #     Sample, Pair, Allele_HaCWINV2
 #     Length, Width          floret length and width (mm)
+#   data/pollen/Data_Pollen_HaCWINV2.xlsx
+#     one row per plant (one flower head), 2025 field trial
+#     Etiquette, Pair, Allele_HaCWINV2
+#     Poids_Pollen_g         dry pollen mass per head (g; "NA" = missing)
 #
 # =============================================================================
 
@@ -61,6 +67,7 @@ nectar <- read_excel(
                 "numeric", "numeric")
 )
 florets <- read.csv2("data/florets/24EV05_Floret_Size.csv", header = TRUE, stringsAsFactors = FALSE)
+pollen  <- read_excel("data/pollen/Data_Pollen_HaCWINV2.xlsx", na = "NA")
 
 
 # --- Nectar: plant-level means ---
@@ -264,4 +271,55 @@ ggplot(floret_long, aes(x = Allele_HaCWINV2, y = Value)) +
     )
   ) +
   labs(x = NULL, y = "Floret size (mm)") +
+  theme_current
+
+
+# --- Pollen: Welch t-tests ---
+# Dry pollen mass per head (one head per plant; plants without a mass are
+# dropped). Plants, mean mass and Shapiro-Wilk P per pair and allele; Levene
+# test and two-sided Welch t-test within each pair.
+pollen <- pollen %>%
+  mutate(
+    Pollen_mass_g   = Poids_Pollen_g,
+    Allele_HaCWINV2 = factor(Allele_HaCWINV2, levels = c("HaCWINV2+", "HaCWINV2-"))
+  ) %>%
+  filter(!is.na(Pollen_mass_g))
+
+pollen %>%
+  group_by(Pair, Allele_HaCWINV2) %>%
+  summarise(
+    n_plants  = n(),
+    mean_g    = mean(Pollen_mass_g),
+    shapiro_p = shapiro.test(Pollen_mass_g)$p.value,
+    .groups = "drop"
+  )
+
+car::leveneTest(Pollen_mass_g ~ Allele_HaCWINV2, data = filter(pollen, Pair == "Pair1"))
+t.test(Pollen_mass_g ~ Allele_HaCWINV2, data = filter(pollen, Pair == "Pair1"))
+
+car::leveneTest(Pollen_mass_g ~ Allele_HaCWINV2, data = filter(pollen, Pair == "Pair2"))
+t.test(Pollen_mass_g ~ Allele_HaCWINV2, data = filter(pollen, Pair == "Pair2"))
+
+
+# --- Figure S2D ---
+# Pollen mass per head; one point per plant.
+set.seed(1)
+ggplot(pollen, aes(x = Allele_HaCWINV2, y = Pollen_mass_g)) +
+  geom_boxplot(
+    aes(fill = Allele_HaCWINV2),
+    width = 0.6, linewidth = 0.6, color = "black",
+    outlier.shape = NA, alpha = 0.7
+  ) +
+  geom_jitter(aes(shape = Allele_HaCWINV2), color = "black", width = 0.15, size = 2.8, alpha = 0.9) +
+  facet_wrap(~ Pair) +
+  scale_fill_manual(values = c("HaCWINV2+" = "grey30", "HaCWINV2-" = "grey70"), guide = "none") +
+  scale_shape_manual(values = c("HaCWINV2+" = 16, "HaCWINV2-" = 17), guide = "none") +
+  scale_x_discrete(
+    labels = c(
+      expression(italic(HaCWINV2)~"+"),
+      expression(italic(HaCWINV2)~"-")
+    )
+  ) +
+  labs(x = NULL, y = "Dry pollen mass per head (g)") +
+  coord_cartesian(ylim = c(0, 0.5)) +
   theme_current
