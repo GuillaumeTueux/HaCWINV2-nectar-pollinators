@@ -10,15 +10,15 @@ This repository shows how the analyses were done. It is not intended to run as i
 
 ## Scripts
 
-Each script is independent and can be run in any order, from the repository root (input paths are relative to it).
+Each script is independent and can be run in any order.
 
 | Script | Produces |
 |---|---|
-| `scripts/sucrose_hydrolysis_pichia.R` | Figure 2B |
-| `scripts/nectar_composition.R` | Figure 1A, Figure 3A |
-| `scripts/nectar_production_floral_traits.R` | Figure 3B, Figure S2C, Figure S2D (SI Figure S3-2) |
-| `scripts/pollinator_visits.R` | Figure 4, Table S1 (SI Table S3-2) |
-| `scripts/culturable_microbes.R` | Colony counts on bacteriological plates reported in Results (data in Table S3, SI Table S3-4) |
+| `sucrose_hydrolysis_pichia.R` | Figure 2B |
+| `nectar_composition.R` | Figure 1A, Figure 3A |
+| `nectar_production_floral_traits.R` | Figure 3B, Figure S2C, Figure S2D (SI Figure S3-2) |
+| `pollinator_visits.R` | Figure 4, Table S1 (SI Table S3-2) |
+| `culturable_microbes.R` | Colony counts on bacteriological plates reported in Results (data in Table S3, SI Table S3-4) |
 
 Each script also prints the statistics, sample sizes and other values reported in the text and figure legends for these analyses. Figures are displayed, not saved.
 
